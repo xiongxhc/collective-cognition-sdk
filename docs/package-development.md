@@ -168,7 +168,11 @@ acceptance evidence is not a production-readiness claim.
 
 ## Publication guard
 
-The package manifest intentionally retains `"private": true` as an npm
-publication guard. The package is unpublished. Removing the guard still requires
-registry-name confirmation, completion of every mandatory distribution gate,
-final verification, and explicit accountable-human publication approval.
+The package manifest carried `"private": true` as an npm publication guard
+through `0.11.0`. The `1.0.0-rc.1` release commit removes it so the release
+candidate can be built and verified as a publishable artifact. The package is
+still unpublished, and removing the guard authorizes nothing on its own:
+publication also requires registry-name confirmation, completion of every
+mandatory distribution gate, final verification, and explicit accountable-human
+publication approval. Registry-name confirmation and accountable-human approval
+both remain unresolved.

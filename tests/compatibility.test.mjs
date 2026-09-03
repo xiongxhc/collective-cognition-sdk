@@ -72,10 +72,18 @@ const previousCurrentChangeCasesUrl = new URL(
   import.meta.url,
 );
 const currentBaselineUrl = new URL(
-  "../spec/compatibility/0.11.0/baseline.json",
+  "../spec/compatibility/1.0.0-rc.1/baseline.json",
   import.meta.url,
 );
 const currentChangeCasesUrl = new URL(
+  "../spec/compatibility/1.0.0-rc.1/change-cases.jsonl",
+  import.meta.url,
+);
+const package0110BaselineUrl = new URL(
+  "../spec/compatibility/0.11.0/baseline.json",
+  import.meta.url,
+);
+const package0110ChangeCasesUrl = new URL(
   "../spec/compatibility/0.11.0/change-cases.jsonl",
   import.meta.url,
 );
@@ -156,34 +164,11 @@ const expectedLatestReleaseBaselineSha256 =
 const expectedLatestReleaseChangeCasesSha256 =
   "23d6577eb6aa927ab37f33278363f00a38cb2e0e67adfbc50a9dc2075b1b9e9e";
 const expectedPublicApiReferenceSha256 =
-  "33b561fb71a43e6224d91de535a77054d45959c12a34e28205c736307dedb764";
-const expectedHistoricalPublicApiReferenceSha256 =
-  "02d6732330cf2ffaeed5ae02fd809c2b7dbdee5ce77704dc81e4d21f0bc5596d";
-// Publishing `packagePolicyVersion` `1.0.0` revises these two documents after
-// immutable baseline `0.11.0` recorded them. The baseline keeps its recorded
-// digests; the working tree carries the revised ones until baseline
-// `1.0.0-rc.1` records them.
-const policy100RevisedArtifactSha256 = Object.freeze({
-  "docs/public-api.md":
-    "095be301c4a762f23acdbf8eaec8f39b6870f96a7b721ac3f35611614a5b97d2",
-  "rfcs/0012-phase-3-charter-and-stable-package.md":
-    "91b751e8ae76edbf7809a817b2cd3c4823f6d92ac41df358a97cd4a23a02e1b4",
-  "spec/distribution-readiness.md":
-    "5bbd4bc2e69dbae573d3e1a9d4653d554ad22d19f1d9775ddc1269216f062d18",
-});
-// The same policy revision adds the candidate-profile and release-artifact
-// rules to the distribution readiness prose after baseline `0.11.0` recorded
-// twelve identifiers.
-const policy100AddedDistributionReadinessRuleIds = Object.freeze([
-  "DRP-013",
-  "DRP-014",
-  "DRP-015",
-  "DRP-016",
-]);
+  "05baa8dadecfe7c656deafe4f81b14d9aa660b4174b54e3b882162b94df37fba";
 const expectedDistributionReadinessRfcSha256 =
   "967b0cc1b6584902c4d606bbdc7cf47f9801283a3f67d7a802152994dabc6da3";
 const expectedDistributionReadinessProseSha256 =
-  "72d583c3e83b3a8c909c421bb1aa65ece2fa7bbda9a5eaca665d5998c429e936";
+  "f71fb951c2f5184006701349e901378422cf9378d459daf696cfb6de05f23483";
 const expectedDistributionReadinessProfileSha256 =
   "5d1d236c946820be65d04648b66ca215073810a908ad8d44da8f04f800909af9";
 const expectedPackage080ChangeCasesSha256 =
@@ -214,15 +199,23 @@ const expectedInteroperabilityAcceptanceSha256 =
   "6050735446ef6108dc4a98606afc96719eba22e509066f5120302e0137e3a407";
 const expectedGitConnectorGuideSha256 =
   "40d147e57b68cfcd92ffe2e1b5a3873f36413c2affb741c4a42de86af069da22";
-const expectedCurrentChangeCasesSha256 =
+const expectedPackage0110BaselineSha256 =
+  "fd298e55981110696e66eb005d183b9892b4b093b794a26ab758fc14b1f01b5d";
+const expectedPackage0110ChangeCasesSha256 =
   "c67d51d2ffc3dc6ec789c5262acc6e1d40118b8b4336ce6340d2456e1a4b56c4";
+const expectedCurrentChangeCasesSha256 =
+  "a4992f3694ee69716305a7476005c051d73c127c163b5bcf1bf635bbe4cd3c6f";
+const expectedCompatibilityPolicySha256 =
+  "4f0538a63102a6a509c7874b743ceab359a15d4e4019d41084d1dc99516a16b7";
+const expectedCandidateDistributionReadinessProfileSha256 =
+  "d348a8a3b228a73ab06330f1660972de0627f4823bceff630483724879f7bb4e";
 const expectedGitDeclarationSha256 =
   "9b968fac610f355181b3ad30bc99fff8f5e09f70a27a28a5c6b17ce02c9515ba";
 const expectedRootDeclarationSha256 =
   "83d435dc12444e4da464ce56dda3b762d069d0e832736f750594802e34218ace";
 const expectedPhase3ResourceDigests = Object.freeze({
   "rfcs/0012-phase-3-charter-and-stable-package.md":
-    "a3b41212e723a5473bdef9d7e66f26bfe48e33e4fa4f68f221c7d97c205c7e11",
+    "91b751e8ae76edbf7809a817b2cd3c4823f6d92ac41df358a97cd4a23a02e1b4",
   "spec/collective-cognition-charter.md":
     "342f88f478a82fa55fdd087f57bab50cc5e6a0818c890e74d014c261b9122004",
   "spec/schemas/0.1.0/cognitive-object.schema.json":
@@ -270,6 +263,8 @@ const expectedHistoricalChangeCaseDigests = Object.freeze({
     expectedPreviousPackageChangeCasesSha256,
   "spec/compatibility/0.10.0/change-cases.jsonl":
     expectedPreviousPrivatePackageChangeCasesSha256,
+  "spec/compatibility/0.11.0/change-cases.jsonl":
+    expectedPackage0110ChangeCasesSha256,
 });
 const productionDependencyFieldNames = Object.freeze([
   "dependencies",
@@ -346,7 +341,6 @@ function selectedPackageMetadata(packageJson) {
   return {
     name: packageJson.name,
     version: packageJson.version,
-    private: packageJson.private,
     type: packageJson.type,
     main: packageJson.main,
     types: packageJson.types,
@@ -675,18 +669,42 @@ test("historical compatibility 0.10.0 artifacts remain immutable", () => {
   );
 });
 
-test("historical versioned resources remain byte-immutable", () => {
-  const baseline = readJson(previousPrivatePackageBaselineUrl);
+test("historical compatibility 0.11.0 artifacts remain immutable", () => {
+  assert.equal(
+    sha256(readFileSync(package0110BaselineUrl)),
+    expectedPackage0110BaselineSha256,
+  );
+  assert.equal(
+    sha256(readFileSync(package0110ChangeCasesUrl)),
+    expectedPackage0110ChangeCasesSha256,
+  );
+});
 
-  Object.entries(baseline.normative.artifacts)
-    .filter(([path]) => path.startsWith("spec/"))
-    .forEach(([path, expectedDigest]) => {
-      assert.equal(
-        sha256(readFileSync(new URL(path, repositoryRoot))),
-        policy100RevisedArtifactSha256[path] ?? expectedDigest,
-        path,
-      );
-    });
+// A versioned resource lives under `spec/<name>/<version>/` and its bytes are
+// immutable, so every baseline that records it MUST record the same digest.
+// Top-level `spec/*.md` prose is revisable under an accepted change and is
+// pinned against the current baseline by the normative artifact test below.
+const immutableVersionedResourcePattern = /^spec\/[^/]+\/[0-9]/;
+
+test("historical versioned resources remain byte-immutable", () => {
+  const historicalBaseline = readJson(previousPrivatePackageBaselineUrl);
+  const baseline = readJson(currentBaselineUrl);
+  const versionedArtifacts = Object.entries(historicalBaseline.normative.artifacts)
+    .filter(([path]) => immutableVersionedResourcePattern.test(path));
+
+  assert.notEqual(versionedArtifacts.length, 0);
+  versionedArtifacts.forEach(([path, expectedDigest]) => {
+    assert.equal(
+      sha256(readFileSync(new URL(path, repositoryRoot))),
+      expectedDigest,
+      path,
+    );
+    assert.equal(
+      baseline.normative.artifacts[path],
+      expectedDigest,
+      `${path} must keep the digest every baseline records`,
+    );
+  });
 });
 
 test("compatibility version fields accept Semantic Versioning prereleases", () => {
@@ -696,18 +714,18 @@ test("compatibility version fields accept Semantic Versioning prereleases", () =
   assertCompatibilityVersionFields(baseline, "1.0.0-rc.1");
 });
 
-test("package 0.11.0 baseline records the additive Charter and projection surface", () => {
+test("candidate baseline 1.0.0-rc.1 retains the Charter and projection surface", () => {
   const baseline = readJson(currentBaselineUrl);
-  const cases = readJsonLines(currentChangeCasesUrl);
 
-  assertCompatibilityVersionFields(baseline, "0.11.0");
+  assertCompatibilityVersionFields(baseline, "1.0.0-rc.1");
+  assert.equal(baseline.packagePolicyVersion, "1.0.0");
   assert.deepEqual(baseline.packageChange, {
     classification: "additive",
-    packageVersionEffect: "minor-before-1.0",
+    packageVersionEffect: "major",
   });
-  assert.deepEqual(baseline.historicalBaselines["0.10.0"], {
-    path: "spec/compatibility/0.10.0/baseline.json",
-    sha256: expectedPreviousPrivatePackageBaselineSha256,
+  assert.deepEqual(baseline.historicalBaselines["0.11.0"], {
+    path: "spec/compatibility/0.11.0/baseline.json",
+    sha256: expectedPackage0110BaselineSha256,
   });
   assert.deepEqual(baseline.collectiveCognitionCharter, {
     version: "1.0.0",
@@ -748,32 +766,16 @@ test("package 0.11.0 baseline records the additive Charter and projection surfac
       "validateCognitionEventProjection",
     ],
   });
-  assert.deepEqual(cases.map(({ id, classification, packageVersionEffect }) => ({
-    id,
-    classification,
-    packageVersionEffect,
-  })), [
-    {
-      id: "additive-collective-cognition-charter",
-      classification: "additive",
-      packageVersionEffect: "minor-before-1.0",
-    },
-    {
-      id: "additive-standalone-cognition-projections",
-      classification: "additive",
-      packageVersionEffect: "minor-before-1.0",
-    },
-    {
-      id: "additive-reference-projection-validators",
-      classification: "additive",
-      packageVersionEffect: "minor-before-1.0",
-    },
-    {
-      id: "additive-private-phase-3-resource-package",
-      classification: "additive",
-      packageVersionEffect: "minor-before-1.0",
-    },
+  const package0110Cases = readJsonLines(package0110ChangeCasesUrl);
+  assert.deepEqual(package0110Cases.map((changeCase) => changeCase.id), [
+    "additive-collective-cognition-charter",
+    "additive-standalone-cognition-projections",
+    "additive-reference-projection-validators",
+    "additive-private-phase-3-resource-package",
   ]);
+  package0110Cases.forEach((changeCase) => {
+    assert.equal(changeCase.packageVersionEffect, "minor-before-1.0");
+  });
 });
 
 test("compatibility policy classifies the interoperability profile and workflow executable", () => {
@@ -798,19 +800,32 @@ test("compatibility policy classifies the interoperability profile and workflow 
   );
 });
 
-test("current baseline describes the additive private package 0.11.0 release", () => {
+test("current baseline describes the unpublished release candidate 1.0.0-rc.1", () => {
   const baseline = readJson(currentBaselineUrl);
 
-  assertCompatibilityVersionFields(baseline, "0.11.0");
+  assertCompatibilityVersionFields(baseline, "1.0.0-rc.1");
+  assert.equal(baseline.packagePolicyVersion, "1.0.0");
   assert.deepEqual(baseline.packageChange, {
     classification: "additive",
-    packageVersionEffect: "minor-before-1.0",
+    packageVersionEffect: "major",
   });
   assert.deepEqual(baseline.package.metadata.engines, {
     node: ">=24",
   });
-  assert.equal(baseline.package.metadata.version, "0.11.0");
-  assert.equal(baseline.package.metadata.private, true);
+  assert.equal(baseline.package.metadata.version, "1.0.0-rc.1");
+  assert.equal(
+    Object.hasOwn(baseline.package.metadata, "private"),
+    false,
+    "the candidate baseline must not record a publication guard",
+  );
+  assert.equal(
+    baseline.package.metadata.exports["./compatibility/1.0.0-rc.1"],
+    "./spec/compatibility/1.0.0-rc.1/baseline.json",
+  );
+  assert.equal(
+    baseline.package.metadata.exports["./distribution-readiness/0.2.0-rc.1"],
+    "./spec/distribution-readiness/0.2.0-rc.1/profile.json",
+  );
   assert.deepEqual(baseline.package.executableModes, {
     "dist/cli.js": 0o755,
     "dist/markdown-cognition-cli.js": 0o755,
@@ -858,6 +873,10 @@ test("current baseline describes the additive private package 0.11.0 release", (
       path: "spec/compatibility/0.10.0/baseline.json",
       sha256: expectedPreviousPrivatePackageBaselineSha256,
     },
+    "0.11.0": {
+      path: "spec/compatibility/0.11.0/baseline.json",
+      sha256: expectedPackage0110BaselineSha256,
+    },
   });
   assert.deepEqual(baseline.deprecations, []);
   assert.deepEqual(baseline.stabilityLevels, [
@@ -877,6 +896,16 @@ test("current baseline describes the additive private package 0.11.0 release", (
         "Repository implementation details with no compatibility promise.",
     },
   ]);
+  assert.deepEqual(
+    baseline.stableClassifications.map((entry) => entry.id),
+    policy100Classifications,
+    "baseline 1.0.0-rc.1 must record the STAB-002 classification identifiers",
+  );
+  baseline.stableClassifications.forEach((entry) => {
+    assert.deepEqual(Object.keys(entry), ["id", "definition"]);
+    assert.equal(typeof entry.definition, "string");
+    assert.ok(entry.definition.trim().length > 0, entry.id);
+  });
 });
 
 test("normative machine artifacts match exact digests", () => {
@@ -904,6 +933,7 @@ test("normative machine artifacts match exact digests", () => {
       "rfcs/0011-cross-connector-interoperability.md",
       "rfcs/0012-phase-3-charter-and-stable-package.md",
       "spec/collective-cognition-charter.md",
+      "spec/compatibility.md",
       "spec/compatibility/0.1.0/change-cases.jsonl",
       "spec/compatibility/0.10.0/change-cases.jsonl",
       "spec/compatibility/0.11.0/change-cases.jsonl",
@@ -915,6 +945,7 @@ test("normative machine artifacts match exact digests", () => {
       "spec/compatibility/0.7.0/change-cases.jsonl",
       "spec/compatibility/0.8.0/change-cases.jsonl",
       "spec/compatibility/0.9.0/change-cases.jsonl",
+      "spec/compatibility/1.0.0-rc.1/change-cases.jsonl",
       "spec/conformance/0.1.0/cognition-event/invalid.jsonl",
       "spec/conformance/0.1.0/cognition-event/lifecycle.jsonl",
       "spec/conformance/0.1.0/cognition-event/valid.jsonl",
@@ -927,6 +958,7 @@ test("normative machine artifacts match exact digests", () => {
       "spec/conformance/0.1.0/source-record/valid.jsonl",
       "spec/distribution-readiness.md",
       "spec/distribution-readiness/0.1.0/profile.json",
+      "spec/distribution-readiness/0.2.0-rc.1/profile.json",
       "spec/interoperability.md",
       "spec/interoperability/0.1.0/error-cases.jsonl",
       "spec/interoperability/0.1.0/portable-cognition.jsonl",
@@ -946,7 +978,23 @@ test("normative machine artifacts match exact digests", () => {
   );
   assert.equal(
     baseline.normative.artifacts["spec/compatibility/0.11.0/change-cases.jsonl"],
+    expectedPackage0110ChangeCasesSha256,
+  );
+  assert.equal(
+    baseline.normative.artifacts[
+      "spec/compatibility/1.0.0-rc.1/change-cases.jsonl"
+    ],
     expectedCurrentChangeCasesSha256,
+  );
+  assert.equal(
+    baseline.normative.artifacts["spec/compatibility.md"],
+    expectedCompatibilityPolicySha256,
+  );
+  assert.equal(
+    baseline.normative.artifacts[
+      "spec/distribution-readiness/0.2.0-rc.1/profile.json"
+    ],
+    expectedCandidateDistributionReadinessProfileSha256,
   );
   assert.deepEqual(
     Object.fromEntries(
@@ -1028,7 +1076,7 @@ test("normative machine artifacts match exact digests", () => {
   );
   assert.equal(
     sha256(readFileSync(new URL("docs/public-api.md", repositoryRoot))),
-    policy100RevisedArtifactSha256["docs/public-api.md"],
+    expectedPublicApiReferenceSha256,
     "docs/public-api.md",
   );
   assert.equal(
@@ -1047,7 +1095,7 @@ test("normative machine artifacts match exact digests", () => {
     sha256(
       readFileSync(new URL("spec/distribution-readiness.md", repositoryRoot)),
     ),
-    policy100RevisedArtifactSha256["spec/distribution-readiness.md"],
+    expectedDistributionReadinessProseSha256,
     "spec/distribution-readiness.md",
   );
   assert.equal(
@@ -1075,22 +1123,11 @@ test("normative machine artifacts match exact digests", () => {
     ([path, expectedDigest]) => {
       assert.equal(
         sha256(readFileSync(new URL(path, repositoryRoot))),
-        policy100RevisedArtifactSha256[path] ?? expectedDigest,
+        expectedDigest,
         path,
       );
     },
   );
-  Object.keys(policy100RevisedArtifactSha256).forEach((path) => {
-    assert.ok(
-      Object.hasOwn(baseline.normative.artifacts, path),
-      `${path} must stay a recorded baseline artifact`,
-    );
-    assert.notEqual(
-      baseline.normative.artifacts[path],
-      policy100RevisedArtifactSha256[path],
-      `${path} must keep the immutable digest baseline 0.11.0 recorded`,
-    );
-  });
 });
 
 test("normative prose matches its hash and stable rule identifiers", () => {
@@ -1197,24 +1234,24 @@ test("normative prose matches its hash and stable rule identifiers", () => {
     baseline.normative.runtimeSecurity.nonClaimIds,
   );
   assert.deepEqual(baseline.normative.distributionReadiness, {
-    version: "0.1.0",
+    version: "0.2.0-rc.1",
     prosePath: "spec/distribution-readiness.md",
     proseSha256: expectedDistributionReadinessProseSha256,
     profile: {
-      path: "spec/distribution-readiness/0.1.0/profile.json",
-      sha256: expectedDistributionReadinessProfileSha256,
-      packageSubpath: "./distribution-readiness/0.1.0",
-      describesPackageVersion: "0.8.0",
+      path: "spec/distribution-readiness/0.2.0-rc.1/profile.json",
+      sha256: expectedCandidateDistributionReadinessProfileSha256,
+      packageSubpath: "./distribution-readiness/0.2.0-rc.1",
+      describesPackageVersion: "1.0.0-rc.1",
     },
     publicApiReference: {
       path: "docs/public-api.md",
-      sha256: expectedHistoricalPublicApiReferenceSha256,
+      sha256: expectedPublicApiReferenceSha256,
     },
     rfc: {
       path: "rfcs/0009-public-api-and-distribution-readiness.md",
       sha256: expectedDistributionReadinessRfcSha256,
     },
-    ruleIds: Array.from({ length: 12 }, (_, index) =>
+    ruleIds: Array.from({ length: 16 }, (_, index) =>
       `DRP-${String(index + 1).padStart(3, "0")}`,
     ),
     gateIds: Array.from({ length: 5 }, (_, index) =>
@@ -1243,10 +1280,7 @@ test("normative prose matches its hash and stable rule identifiers", () => {
   );
   assert.deepEqual(
     ruleIds("spec/distribution-readiness.md", "DRP"),
-    [
-      ...baseline.normative.distributionReadiness.ruleIds,
-      ...policy100AddedDistributionReadinessRuleIds,
-    ],
+    baseline.normative.distributionReadiness.ruleIds,
   );
   assert.deepEqual(
     distributionReadinessProfile.gates.map((gate) => gate.id),
@@ -1971,19 +2005,19 @@ test("CLI and SDK promotion policy identities remain linked", () => {
   });
 });
 
-test("change cases exercise the additive package process", () => {
+test("candidate change cases classify the stable release commit", () => {
   const cases = readJsonLines(currentChangeCasesUrl);
-  const stabilityLevels = new Set(
-    readJson(currentBaselineUrl).stabilityLevels.map((level) => level.id),
+  const baseline = readJson(currentBaselineUrl);
+  const surfaces = new Set(
+    baseline.stableClassifications.map((entry) => entry.id),
   );
   const classifications = new Set(["additive"]);
-  const packageVersionEffects = new Set(["minor-before-1.0"]);
+  const packageVersionEffects = new Set(["major"]);
 
   assert.deepEqual(cases.map((changeCase) => changeCase.id), [
-    "additive-collective-cognition-charter",
-    "additive-standalone-cognition-projections",
-    "additive-reference-projection-validators",
-    "additive-private-phase-3-resource-package",
+    "stable-release-candidate-version-and-publication-guard",
+    "additive-candidate-normative-resource-subpaths",
+    "packaging-only-normative-document-set-revision",
   ]);
   cases.forEach((changeCase) => {
     assert.deepEqual(Object.keys(changeCase), [
@@ -2002,46 +2036,42 @@ test("change cases exercise the additive package process", () => {
       "rationale",
     ]);
     assert.equal(changeCase.requiresRfc, true);
-    assert.equal(changeCase.requiresMigrationNotes, false);
     assert.equal(changeCase.requiresDeprecation, false);
     assert.deepEqual(changeCase.addedExecutables, []);
+    assert.equal(changeCase.rootRuntimeExportsChanged, false);
     assert.equal(changeCase.rootTypeExportsChanged, false);
-  });
-  assert.deepEqual(
-    cases.flatMap((changeCase) => changeCase.addedPackageSubpaths),
-    [
-      "./charter/1.0.0",
-      "./schemas/cognitive-object/0.1.0",
-      "./schemas/cognition-event/0.1.0",
-      "./conformance/cognitive-object/0.1.0/valid",
-      "./conformance/cognitive-object/0.1.0/invalid",
-      "./conformance/cognition-event/0.1.0/valid",
-      "./conformance/cognition-event/0.1.0/invalid",
-      "./conformance/cognition-event/0.1.0/lifecycle",
-      "./compatibility/0.11.0",
-    ],
-  );
-  assert.deepEqual(
-    cases.filter((changeCase) => changeCase.rootRuntimeExportsChanged)
-      .map((changeCase) => changeCase.id),
-    ["additive-reference-projection-validators"],
-  );
-  cases.forEach((changeCase) => {
-    assert.ok(stabilityLevels.has(changeCase.surface));
+    assert.ok(surfaces.has(changeCase.surface), changeCase.surface);
     assert.ok(classifications.has(changeCase.classification));
     assert.ok(packageVersionEffects.has(changeCase.packageVersionEffect));
     assert.equal(typeof changeCase.rationale, "string");
     assert.ok(changeCase.rationale.trim().length > 0);
   });
-  assert.equal(
-    cases.filter((changeCase) => changeCase.classification === "additive")
-      .length,
-    4,
+  assert.notEqual(
+    baseline.packagePolicyVersion,
+    "0.1.0",
+    "the candidate baseline is governed by the stable policy",
   );
-  assert.equal(cases.length, 4);
+  cases.forEach((changeCase) => {
+    assert.notEqual(
+      changeCase.packageVersionEffect,
+      "minor-before-1.0",
+      `STAB-005 withdraws minor-before-1.0 from ${changeCase.id}`,
+    );
+  });
+  assert.deepEqual(
+    cases
+      .filter((changeCase) => changeCase.requiresMigrationNotes)
+      .map((changeCase) => changeCase.id),
+    ["stable-release-candidate-version-and-publication-guard"],
+  );
+  assert.deepEqual(
+    cases.flatMap((changeCase) => changeCase.addedPackageSubpaths),
+    ["./compatibility/1.0.0-rc.1", "./distribution-readiness/0.2.0-rc.1"],
+  );
+  assert.equal(cases.length, 3);
   assert.equal(
-    readJson(currentBaselineUrl).normative.distributionReadiness.profile.packageSubpath,
-    "./distribution-readiness/0.1.0",
+    baseline.normative.distributionReadiness.profile.packageSubpath,
+    "./distribution-readiness/0.2.0-rc.1",
   );
 });
 

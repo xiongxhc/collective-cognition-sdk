@@ -2,8 +2,11 @@
 
 This reference is checked against the compatibility baseline selected by the current `package.json` version. It names every exported surface that the package promises to keep visible.
 
-Current package `0.11.0` is private and unpublished. This inventory does not
+Current package `1.0.0-rc.1` is a release candidate and is not published. Its
+predecessor `0.11.0` was private and unpublished. This inventory does not
 authorize npm publication, certify a deployment, or claim production use.
+Publication remains blocked on registry-name confirmation and accountable-human
+approval.
 
 The private, unpublished `0.11.0` Slice A is integrated on `main` at merge commit `669b3ed3a30cccee098730fe6cf558bc37e18ac5` via PR #15; its PR checks all passed. Post-merge CI run `32950251966` passed all eight jobs, including Node `24.14.0` Ubuntu job `98119822963`, which passed "runs a fictional external host through an explicit source fixture and SQLite target". This records supported-runtime CI acceptance only; real-device acceptance, public RC/stable publication, npm OIDC/bootstrap work, production readiness, adoption, certification, SLA, and LTS remain pending or unclaimed.
 
@@ -99,6 +102,7 @@ Import the root package from `collective-cognition-sdk`. The root export `.` is 
 - `./compatibility/0.9.0` — Compatibility baseline for package `0.9.0`.
 - `./compatibility/0.10.0` — Compatibility baseline for package `0.10.0`.
 - `./compatibility/0.11.0` — Compatibility baseline for private package `0.11.0`.
+- `./compatibility/1.0.0-rc.1` — Compatibility baseline for release candidate `1.0.0-rc.1`.
 - `./charter/1.0.0` — Collective Cognition Charter `1.0.0` UTF-8 prose.
 - `./schemas/cognitive-object/0.1.0` — Standalone cognitive-object JSON Schema projection.
 - `./schemas/cognition-event/0.1.0` — Standalone cognition-event JSON Schema projection.
@@ -112,6 +116,7 @@ Import the root package from `collective-cognition-sdk`. The root export `.` is 
 - `./conformance/portable-cognition/0.1.0/invalid` — Portable Cognition invalid conformance corpus.
 - `./conformance/portable-cognition/0.1.0/cognitive-loop` — Portable Cognition cognitive-loop conformance corpus.
 - `./distribution-readiness/0.1.0` — Distribution Readiness Profile JSON inventory.
+- `./distribution-readiness/0.2.0-rc.1` — Candidate Distribution Readiness Profile JSON for release candidate `1.0.0-rc.1`.
 - `./runtime-security/0.1.0` — Runtime and Security Profile JSON inventory.
 - `./interoperability/0.1.0/profile` — Cross-Connector Interoperability Profile JSON.
 - `./interoperability/0.1.0/source-records` — SourceRecord JSONL fixtures.
@@ -187,7 +192,7 @@ const lifecycleJsonl = await readFile(new URL(lifecycleUrl), "utf8");
 report, and compatibility inventory. Package `0.10.0` introduced two maintained
 connectors but no Git CLI, connector registry, plugin discovery or runtime,
 network connector, scheduler, or automatic cognition. The package remains
-unchanged in current private package `0.11.0`; the profile does not claim
+unchanged in current release candidate `1.0.0-rc.1`; the profile does not claim
 production readiness, broad adoption, certification, endorsement, or LTS support.
 - `./host-conformance/0.1.0` — Host conformance checks.
   - Stability: Supported Experimental host-conformance surface; governed by [Host Integration](../spec/host-integration.md), [RFC 0004: Host Integration Contract](../rfcs/0004-host-integration-contract.md), and [Compatibility Policy](../spec/compatibility.md).
@@ -248,14 +253,15 @@ Stable contract error codes.
 
 `./package.json` is exported for introspection only. The compatibility baseline
 records these selected package metadata fields exactly, and they are the fields
-the compatibility policy covers. Ten are read from the manifest;
-`productionDependencyFields` is computed by the baseline.
+the compatibility policy covers. Nine are read from the manifest;
+`productionDependencyFields` is computed by the baseline. The `private` field
+left the selection when the `1.0.0-rc.1` release commit removed it from the
+manifest.
 
 | Field | Recorded value or shape |
 | --- | --- |
 | `name` | `collective-cognition-sdk` |
-| `version` | The installable package version, currently `0.11.0`. |
-| `private` | `true` while the package is unpublished. |
+| `version` | The installable package version, currently `1.0.0-rc.1`. |
 | `type` | `module` |
 | `main` | `./dist/index.js` |
 | `types` | `./dist/index.d.ts` |

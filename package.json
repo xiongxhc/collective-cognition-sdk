@@ -1,8 +1,7 @@
 {
   "name": "collective-cognition-sdk",
-  "version": "0.11.0",
+  "version": "1.0.0-rc.1",
   "description": "Portable cognitive objects, provenance, lifecycle, and governance boundaries for long-term human-AI collaboration.",
-  "private": true,
   "license": "Apache-2.0",
   "type": "module",
   "sideEffects": false,
@@ -24,6 +23,7 @@
     "./compatibility/0.9.0": "./spec/compatibility/0.9.0/baseline.json",
     "./compatibility/0.10.0": "./spec/compatibility/0.10.0/baseline.json",
     "./compatibility/0.11.0": "./spec/compatibility/0.11.0/baseline.json",
+    "./compatibility/1.0.0-rc.1": "./spec/compatibility/1.0.0-rc.1/baseline.json",
     "./adapters/markdown/0.1.0": {
       "types": "./dist/markdown-cognition.d.ts",
       "import": "./dist/markdown-cognition.js"
@@ -79,6 +79,7 @@
     "./conformance/portable-cognition/0.1.0/invalid": "./spec/conformance/0.1.0/portable-cognition/invalid.jsonl",
     "./conformance/portable-cognition/0.1.0/cognitive-loop": "./spec/conformance/0.1.0/portable-cognition/cognitive-loop.jsonl",
     "./distribution-readiness/0.1.0": "./spec/distribution-readiness/0.1.0/profile.json",
+    "./distribution-readiness/0.2.0-rc.1": "./spec/distribution-readiness/0.2.0-rc.1/profile.json",
     "./runtime-security/0.1.0": "./spec/runtime-security/0.1.0/profile.json",
     "./package.json": "./package.json"
   },
@@ -143,9 +144,12 @@
     "spec/compatibility/0.10.0/change-cases.jsonl",
     "spec/compatibility/0.11.0/baseline.json",
     "spec/compatibility/0.11.0/change-cases.jsonl",
+    "spec/compatibility/1.0.0-rc.1/baseline.json",
+    "spec/compatibility/1.0.0-rc.1/change-cases.jsonl",
     "spec/collective-cognition-charter.md",
     "spec/distribution-readiness.md",
     "spec/distribution-readiness/0.1.0/profile.json",
+    "spec/distribution-readiness/0.2.0-rc.1/profile.json",
     "spec/host-integration.md",
     "spec/interoperability.md",
     "spec/interoperability/0.1.0/profile.json",

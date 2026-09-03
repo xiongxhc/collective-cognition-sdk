@@ -23,6 +23,10 @@ import test from "node:test";
 
 const repositoryRoot = fileURLToPath(new URL("../", import.meta.url));
 const packageJsonUrl = new URL("../package.json", import.meta.url);
+const candidateProfileUrl = new URL(
+  "../spec/distribution-readiness/0.2.0-rc.1/profile.json",
+  import.meta.url,
+);
 const profileUrl = new URL(
   "../spec/distribution-readiness/0.1.0/profile.json",
   import.meta.url,
@@ -811,7 +815,11 @@ function mutateProfile(profile: Record<string, unknown>): Record<string, unknown
 
 test("distribution readiness profile pins the closed release contract", () => {
   const packageMetadata = JSON.parse(readFileSync(packageJsonUrl, "utf8")) as Record<string, unknown>;
-  assert.equal(packageMetadata.private, true);
+  assert.equal(
+    Object.hasOwn(packageMetadata, "private"),
+    false,
+    "the publication guard must be removed for the release candidate",
+  );
   assertDistributionReadinessProfile(readProfile());
 });
 
@@ -936,7 +944,7 @@ test("public API reference names every supported package surface", async () => {
   const packageMetadata = JSON.parse(
     readFileSync(packageJsonUrl, "utf8"),
   ) as Record<string, unknown>;
-  assert.equal(packageMetadata.private, true);
+  assert.equal(Object.hasOwn(packageMetadata, "private"), false);
   assert.equal(typeof packageMetadata.version, "string");
 
   const compatibilityBaselineUrl = new URL(
@@ -1051,6 +1059,39 @@ test("public API reference names every supported package surface", async () => {
       sectionName,
     );
   }
+});
+
+test("packaged candidate profile 0.2.0-rc.1 describes package 1.0.0-rc.1", () => {
+  const packageMetadata = JSON.parse(readFileSync(packageJsonUrl, "utf8")) as Record<string, unknown>;
+  const profile = JSON.parse(readFileSync(candidateProfileUrl, "utf8")) as Record<
+    string,
+    unknown
+  >;
+
+  assertCandidateDistributionReadinessProfile(profile);
+  assert.equal(profile.describesPackageVersion, packageMetadata.version);
+  assert.equal(
+    (packageMetadata.exports as Record<string, unknown>)[
+      "./distribution-readiness/0.2.0-rc.1"
+    ],
+    "./spec/distribution-readiness/0.2.0-rc.1/profile.json",
+  );
+
+  const historical = readProfile();
+  assert.equal(historical.profileVersion, "0.1.0");
+  assert.equal(historical.describesPackageVersion, "0.8.0");
+
+  const blockers = profile.npmBlockers as Array<Record<string, unknown>>;
+  assert.deepEqual(
+    blockers.map((blocker) => blocker.status),
+    ["blocked", "blocked"],
+    "registry-name confirmation and accountable-human approval must both remain blocked",
+  );
+  assert.equal(
+    new Set(blockers.map((blocker) => blocker.rationale)).size,
+    blockers.length,
+    "each remaining blocker must state its own distinct reason",
+  );
 });
 
 test("candidate distribution readiness profile pins the 0.2.0-rc.N contract", () => {

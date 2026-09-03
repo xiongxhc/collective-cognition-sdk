@@ -178,7 +178,7 @@ test("package archive verifier rejects a package version mismatch", async () => 
   assert.deepEqual(
     await verifyPackageArchive({
       archivePath: baselineArchive,
-      expectedVersion: "1.0.0-rc.1",
+      expectedVersion: "9.9.9-sentinel.0",
     }),
     { ok: false, error: "version_mismatch" },
   );
@@ -189,7 +189,7 @@ test("package archive verifier rejects a package version mismatch", async () => 
       string,
       unknown
     >;
-    manifest.version = "1.0.0-rc.1";
+    manifest.version = "9.9.9-sentinel.0";
     writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
   });
   assert.deepEqual(

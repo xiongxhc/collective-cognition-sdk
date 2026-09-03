@@ -1,6 +1,6 @@
 # Capabilities
 
-This page records what the private, unpublished `0.11.0` package can run today
+This page records what the unpublished release candidate `1.0.0-rc.1` package can run today
 and what it deliberately does not provide. The [public API
 reference](public-api.md) names the supported imports and executables. The
 [roadmap](ROADMAP.md) records phase status and verification evidence.
@@ -46,7 +46,7 @@ reference](public-api.md) names the supported imports and executables. The
 
 ## Not implemented yet
 
-- npm package publication, registry-name confirmation, or removal of the private package guard;
+- npm package publication or registry-name confirmation; the private package guard is removed in the `1.0.0-rc.1` release commit, which publishes nothing;
 - a confirmed registry package name or runtime policy engine;
 - future contract versions for semantics not expressible by the exact `0.1.0` standalone projections; existing Portable Cognition `0.1.0` bytes and meaning remain immutable;
 - services, UI, synchronization, a durable publication outbox, connector registry, or network-connector ecosystem;

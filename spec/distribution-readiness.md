@@ -140,6 +140,32 @@ approval as two distinct blockers, and keeps `overallStatus` `blocked`. The
 extension introduces no new status value. `pending` and every other value
 outside the closed vocabulary is rejected.
 
+### Packaged Candidate `0.2.0-rc.1`
+
+Packaged candidate profile `0.2.0-rc.1` describes package `1.0.0-rc.1`. That
+package removes the `private` publication guard from its manifest and is not
+published. The `npm-registry` channel stays `blocked`, and the two distinct
+blockers that remain are registry-name confirmation and accountable-human
+publication approval. `plannedPublication` names registry entry
+`collective-cognition-sdk`, workflow `.github/workflows/npm-publish.yml` in
+environment `npm-production`, and intended tag `v1.0.0-rc.1`.
+
+`plannedPublication.provenanceMechanism` records the approved mechanism for
+this release path, `github-actions-oidc-trusted-publishing`. The recorded npm
+registry bootstrap verification observed that a trusted publisher cannot be
+configured for a package name that does not yet exist on the registry.
+The first publication of `1.0.0-rc.1` therefore uses a one-time bootstrap
+token, trusted publishing is configured immediately afterwards, and an
+OIDC-published `1.0.0-rc.2` carrying its own compatibility baseline and its
+own candidate profile is mandatory. The same evidence observed that a
+first-ever publication sets `latest` even when `--tag next` is used, and that
+a later `--tag next` publication does not repoint it, so `latest` may resolve
+to the first release candidate until stable `1.0.0` is published without a
+tag.
+
+Profile `0.1.0` is not modified. Its distributed bytes and its described
+package version `0.8.0` remain exactly as published.
+
 ## Release Evidence Record
 
 Facts that cannot exist before the package bytes are published belong to a

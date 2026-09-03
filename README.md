@@ -13,7 +13,9 @@ platform, or a policy engine, and it never decides what an organization believes
 
 ## Status
 
-The current package is `0.11.0`. It is private and unpublished on npm. Its
+The current package is release candidate `1.0.0-rc.1`. It is not published on
+npm. Package `0.11.0`, its private and unpublished predecessor, closed the
+pre-`1.0.0` line. Its
 source, emitted ESM build, declarations, CLIs, Charter, standalone schemas, and
 conformance fixtures are runnable or directly resolvable. The [checked public API
 reference](docs/public-api.md) describes the supported surface, and
@@ -24,21 +26,27 @@ The experimental [`v0.6.0` GitHub
 prerelease](https://github.com/xiongxhc/collective-cognition-sdk/releases/tag/v0.6.0)
 remains the first and only observed public package artifact. Distribution
 Readiness Profile `0.1.0` remains the immutable package-`0.8.0` assessment and
-does not authorize publication of `0.11.0`. Public source is `available`, the
-GitHub prerelease channel is `available` only for immutable historical `v0.6.0`,
-the npm registry channel is `blocked`, and production use is `not-claimed`.
-`"private": true` blocks npm publication. It does not prevent installing a
-downloaded GitHub tarball locally; npm registry publication remains forbidden.
+does not authorize publication of `1.0.0-rc.1`. Candidate Distribution
+Readiness Profile `0.2.0-rc.1` describes package `1.0.0-rc.1` before
+publication. Public source is `available`, the GitHub prerelease channel is
+`available` only for immutable historical `v0.6.0`, the npm registry channel is
+`blocked`, and production use is `not-claimed`. The `1.0.0-rc.1` release commit
+removes the `"private": true` guard that blocked npm publication through
+`0.11.0`. Removing the guard publishes nothing. Installation still uses a
+downloaded GitHub prerelease tarball, and npm registry publication stays blocked
+on registry-name confirmation and accountable-human publication approval, which
+both remain unresolved. No version of this package has been published to the npm
+registry.
 
 The private, unpublished `0.11.0` Slice A is integrated on `main` at merge commit `669b3ed3a30cccee098730fe6cf558bc37e18ac5` via PR #15; its PR checks all passed. Post-merge CI run `32950251966` passed all eight jobs, including Node `24.14.0` Ubuntu job `98119822963`, which passed "runs a fictional external host through an explicit source fixture and SQLite target". This records supported-runtime CI acceptance only; real-device acceptance, public RC/stable publication, npm OIDC/bootstrap work, production readiness, adoption, certification, SLA, and LTS remain pending or unclaimed.
 
-Slice B Tasks 1-3 are delivered and final-reviewed on branch
-`feature/phase-3-stable-package-candidate`, and the npm registry bootstrap
+Slice B Tasks 1-3 are delivered and final-reviewed, the npm registry bootstrap
 experiment described in the [npm release runbook](docs/npm-release.md) is
 complete, proving trusted-publisher OIDC publication end to end on a
-throwaway package. The `1.0.0-rc.1` release commit, the merge to `main`, and
-all of Slice C remain open; see the [roadmap](docs/ROADMAP.md) for the
-complete pre-unlock evidence.
+throwaway package, and the `1.0.0-rc.1` release commit records the candidate
+baseline, the candidate readiness profile, and the removed publication guard.
+The merge to `main` and all of Slice C remain open; see the
+[roadmap](docs/ROADMAP.md) for the complete pre-unlock evidence.
 
 The [roadmap](docs/ROADMAP.md) holds phase status and verification evidence,
 including

@@ -45,6 +45,10 @@ const packageJsonUrl = new URL("../package.json", import.meta.url);
 const packageLockUrl = new URL("../package-lock.json", import.meta.url);
 const gitAttributesUrl = new URL("../.gitattributes", import.meta.url);
 const compatibilityBaselineUrl = new URL(
+  "../spec/compatibility/1.0.0-rc.1/baseline.json",
+  import.meta.url,
+);
+const packageInventory0110BaselineUrl = new URL(
   "../spec/compatibility/0.11.0/baseline.json",
   import.meta.url,
 );
@@ -395,35 +399,93 @@ const expectedPackageFiles0110 = Object.freeze([
   "docs/public-api.md",
   "docs/acceptance/cross-connector-interoperability-0.1.0.md",
 ].sort());
-// Publishing `packagePolicyVersion` `1.0.0` revises the tarball inventory that
-// immutable baseline `0.11.0` recorded. One acceptance document stops shipping:
-// the repository file stays byte-identical and keeps its recorded
-// `normative.artifacts` digest, but it leaves the package because it carries a
-// workstation absolute path, which package inspection forbids. Seven guides
-// start shipping so that the links the packaged `README.md`, `spec/`
-// documents, and packaged RFCs make to them resolve inside the tarball. The
-// baseline keeps its recorded inventory; the working tree packs the revised one
-// until baseline `1.0.0-rc.1` records it and retires this override.
-const policy100RemovedPackageFiles = Object.freeze([
-  "docs/acceptance/cross-connector-interoperability-0.1.0.md",
-]);
-const policy100AddedPackageFiles = Object.freeze([
+const expectedPackageFiles100rc1 = Object.freeze([
+  "CITATION.cff",
+  "LICENSE",
+  "NOTICE",
+  "README.md",
   "docs/architecture.md",
   "docs/capabilities.md",
   "docs/cli-reference.md",
   "docs/compatibility-status.md",
+  "docs/connector-author-guide.md",
+  "docs/durable-cognition-workflow-guide.md",
+  "docs/git-connector-guide.md",
+  "docs/markdown-cognition-adapter-guide.md",
   "docs/migrations/1.0.0.md",
   "docs/package-development.md",
+  "docs/public-api.md",
   "docs/team-memory-connector-guide.md",
-]);
-const expectedPolicy100PackageFiles = Object.freeze(
-  [
-    ...expectedPackageFiles0110.filter(
-      (path) => !policy100RemovedPackageFiles.includes(path),
-    ),
-    ...policy100AddedPackageFiles,
-  ].sort(),
-);
+  "package.json",
+  "rfcs/0001-universal-source-record-ingestion.md",
+  "rfcs/0002-compatibility-versioning-and-deprecation.md",
+  "rfcs/0003-portable-cognition-contract.md",
+  "rfcs/0004-host-integration-contract.md",
+  "rfcs/0005-sqlite-cognition-store.md",
+  "rfcs/0006-maintained-source-connectors.md",
+  "rfcs/0007-markdown-cognition-adapter.md",
+  "rfcs/0008-runtime-security-profile.md",
+  "rfcs/0009-public-api-and-distribution-readiness.md",
+  "rfcs/0010-durable-cognition-workflow.md",
+  "rfcs/0011-cross-connector-interoperability.md",
+  "rfcs/0012-phase-3-charter-and-stable-package.md",
+  "rfcs/README.md",
+  "spec/README.md",
+  "spec/collective-cognition-charter.md",
+  "spec/compatibility.md",
+  "spec/compatibility/0.1.0/baseline.json",
+  "spec/compatibility/0.1.0/change-cases.jsonl",
+  "spec/compatibility/0.10.0/baseline.json",
+  "spec/compatibility/0.10.0/change-cases.jsonl",
+  "spec/compatibility/0.11.0/baseline.json",
+  "spec/compatibility/0.11.0/change-cases.jsonl",
+  "spec/compatibility/0.2.0/baseline.json",
+  "spec/compatibility/0.2.0/change-cases.jsonl",
+  "spec/compatibility/0.3.0/baseline.json",
+  "spec/compatibility/0.3.0/change-cases.jsonl",
+  "spec/compatibility/0.4.0/baseline.json",
+  "spec/compatibility/0.4.0/change-cases.jsonl",
+  "spec/compatibility/0.5.0/baseline.json",
+  "spec/compatibility/0.5.0/change-cases.jsonl",
+  "spec/compatibility/0.6.0/baseline.json",
+  "spec/compatibility/0.6.0/change-cases.jsonl",
+  "spec/compatibility/0.7.0/baseline.json",
+  "spec/compatibility/0.7.0/change-cases.jsonl",
+  "spec/compatibility/0.8.0/baseline.json",
+  "spec/compatibility/0.8.0/change-cases.jsonl",
+  "spec/compatibility/0.9.0/baseline.json",
+  "spec/compatibility/0.9.0/change-cases.jsonl",
+  "spec/compatibility/1.0.0-rc.1/baseline.json",
+  "spec/compatibility/1.0.0-rc.1/change-cases.jsonl",
+  "spec/conformance/0.1.0/cognition-event/invalid.jsonl",
+  "spec/conformance/0.1.0/cognition-event/lifecycle.jsonl",
+  "spec/conformance/0.1.0/cognition-event/valid.jsonl",
+  "spec/conformance/0.1.0/cognitive-object/invalid.jsonl",
+  "spec/conformance/0.1.0/cognitive-object/valid.jsonl",
+  "spec/conformance/0.1.0/portable-cognition/cognitive-loop.jsonl",
+  "spec/conformance/0.1.0/portable-cognition/invalid.jsonl",
+  "spec/conformance/0.1.0/portable-cognition/valid.jsonl",
+  "spec/conformance/0.1.0/source-record/invalid.jsonl",
+  "spec/conformance/0.1.0/source-record/valid.jsonl",
+  "spec/distribution-readiness.md",
+  "spec/distribution-readiness/0.1.0/profile.json",
+  "spec/distribution-readiness/0.2.0-rc.1/profile.json",
+  "spec/host-integration.md",
+  "spec/interoperability.md",
+  "spec/interoperability/0.1.0/error-cases.jsonl",
+  "spec/interoperability/0.1.0/portable-cognition.jsonl",
+  "spec/interoperability/0.1.0/profile.json",
+  "spec/interoperability/0.1.0/source-records.jsonl",
+  "spec/portable-cognition.md",
+  "spec/runtime-security.md",
+  "spec/runtime-security/0.1.0/profile.json",
+  "spec/schemas/0.1.0/cognition-event.schema.json",
+  "spec/schemas/0.1.0/cognitive-object.schema.json",
+  "spec/schemas/0.1.0/portable-cognition.schema.json",
+  "spec/schemas/0.1.0/source-record.schema.json",
+  "spec/source-record.md",
+  ...expectedEmittedFiles0110,
+].sort());
 
 const expectedPhase3ResourceDigests = Object.freeze({
   [`collective-cognition-sdk/charter/1.0.0`]:
@@ -583,11 +645,15 @@ test("built package exposes only the source-neutral runtime API", async () => {
   assert.deepEqual(Object.keys(builtApi).sort(), expectedRuntimeExports);
 });
 
-test("package 0.11.0 exposes the Charter and projection resources without a new executable", async () => {
+test("package 1.0.0-rc.1 exposes the Charter and projection resources without a new executable", async () => {
   const packageJson = JSON.parse(readFileSync(packageJsonUrl, "utf8"));
 
-  assert.equal(packageJson.version, "0.11.0");
-  assert.equal(packageJson.private, true);
+  assert.equal(packageJson.version, "1.0.0-rc.1");
+  assert.equal(
+    Object.hasOwn(packageJson, "private"),
+    false,
+    "the publication guard must be removed for the release candidate",
+  );
   assert.equal(
     packageJson.exports["./compatibility/0.11.0"],
     "./spec/compatibility/0.11.0/baseline.json",
@@ -812,7 +878,7 @@ test("public documentation explains the source-neutral connector model", () => {
     { url: runtimeSecurityProfileUrl, content: runtimeSecurityProfile },
   ];
 
-  assert.equal(packageJson.private, true);
+  assert.equal(Object.hasOwn(packageJson, "private"), false);
   assert.match(readme, /private and unpublished/i);
   assert.match(
     readme,
@@ -1068,8 +1134,8 @@ test("public documentation defines the durable workflow without upgrading readin
   const documents = [readme, roadmap, publicApi, guide, rfc];
   const combined = documents.join("\n");
 
-  assert.equal(packageJson.version, "0.11.0");
-  assert.equal(packageJson.private, true);
+  assert.equal(packageJson.version, "1.0.0-rc.1");
+  assert.equal(Object.hasOwn(packageJson, "private"), false);
   assert.match(readme, /connector or canonical JSONL[\s\S]*explicit durable workflow request[\s\S]*atomic cognition database[\s\S]*optional event publisher[\s\S]*optional managed Markdown projection/);
   for (const document of documents) {
     assert.match(document, /0\.9\.0/);
@@ -1417,9 +1483,9 @@ test("npm package manifest and tarball expose only approved artifacts", () => {
     previousBaseline.package.typeExports,
     "package 0.11 root type exports must remain identical to 0.10",
   );
-  assert.equal(packageJson.version, "0.11.0");
-  assert.equal(packageLock.version, "0.11.0");
-  assert.equal(packageLock.packages[""].version, "0.11.0");
+  assert.equal(packageJson.version, "1.0.0-rc.1");
+  assert.equal(packageLock.version, "1.0.0-rc.1");
+  assert.equal(packageLock.packages[""].version, "1.0.0-rc.1");
   assert.equal(
     packageJson.exports["./distribution-readiness/0.1.0"],
     "./spec/distribution-readiness/0.1.0/profile.json",
@@ -1485,9 +1551,9 @@ test("npm package manifest and tarball expose only approved artifacts", () => {
     );
   }
   assert.equal(
-    packageJson.private,
-    true,
-    "publication guard must remain enabled",
+    Object.hasOwn(packageJson, "private"),
+    false,
+    "publication guard must be removed for the release candidate",
   );
   assert.equal(packageJson.main, "./dist/index.js");
   assert.equal(packageJson.types, "./dist/index.d.ts");
@@ -1519,6 +1585,8 @@ test("npm package manifest and tarball expose only approved artifacts", () => {
       "./spec/compatibility/0.10.0/baseline.json",
     "./compatibility/0.11.0":
       "./spec/compatibility/0.11.0/baseline.json",
+    "./compatibility/1.0.0-rc.1":
+      "./spec/compatibility/1.0.0-rc.1/baseline.json",
     "./adapters/markdown/0.1.0": {
       types: "./dist/markdown-cognition.d.ts",
       import: "./dist/markdown-cognition.js",
@@ -1592,6 +1660,8 @@ test("npm package manifest and tarball expose only approved artifacts", () => {
       "./spec/conformance/0.1.0/portable-cognition/cognitive-loop.jsonl",
     "./distribution-readiness/0.1.0":
       "./spec/distribution-readiness/0.1.0/profile.json",
+    "./distribution-readiness/0.2.0-rc.1":
+      "./spec/distribution-readiness/0.2.0-rc.1/profile.json",
     "./runtime-security/0.1.0":
       "./spec/runtime-security/0.1.0/profile.json",
     "./package.json": "./package.json",
@@ -1651,9 +1721,12 @@ test("npm package manifest and tarball expose only approved artifacts", () => {
     "spec/compatibility/0.10.0/change-cases.jsonl",
     "spec/compatibility/0.11.0/baseline.json",
     "spec/compatibility/0.11.0/change-cases.jsonl",
+    "spec/compatibility/1.0.0-rc.1/baseline.json",
+    "spec/compatibility/1.0.0-rc.1/change-cases.jsonl",
     "spec/collective-cognition-charter.md",
     "spec/distribution-readiness.md",
     "spec/distribution-readiness/0.1.0/profile.json",
+    "spec/distribution-readiness/0.2.0-rc.1/profile.json",
     "spec/host-integration.md",
     "spec/interoperability.md",
     "spec/interoperability/0.1.0/profile.json",
@@ -1738,30 +1811,24 @@ test("npm package manifest and tarball expose only approved artifacts", () => {
   const packResults = JSON.parse(packed.stdout);
   assert.equal(packResults.length, 1);
   const paths = packResults[0].files.map((file) => file.path).sort();
-  const expectedPaths = expectedPackageFiles0110;
+  const packageInventory0110Baseline = JSON.parse(
+    readFileSync(packageInventory0110BaselineUrl, "utf8"),
+  );
 
   assert.deepEqual(
-    baseline.package.packageFiles,
-    expectedPaths,
-    "package 0.11 compatibility inventory must match its literal allowlist",
+    packageInventory0110Baseline.package.packageFiles,
+    expectedPackageFiles0110,
+    "immutable package 0.11 compatibility inventory must match its literal allowlist",
   );
-  for (const removedPath of policy100RemovedPackageFiles) {
-    assert.ok(
-      baseline.package.packageFiles.includes(removedPath),
-      `${removedPath} must stay recorded in the immutable 0.11 inventory`,
-    );
-  }
-  for (const addedPath of policy100AddedPackageFiles) {
-    assert.equal(
-      baseline.package.packageFiles.includes(addedPath),
-      false,
-      `${addedPath} must stay absent from the immutable 0.11 inventory`,
-    );
-  }
+  assert.deepEqual(
+    baseline.package.packageFiles,
+    expectedPackageFiles100rc1,
+    "package 1.0.0-rc.1 compatibility inventory must match its literal allowlist",
+  );
   assert.deepEqual(
     paths,
-    expectedPolicy100PackageFiles,
-    "package contents must match the policy 1.0.0 allowlist",
+    expectedPackageFiles100rc1,
+    "package contents must match the package 1.0.0-rc.1 allowlist",
   );
   assert.equal(
     paths.includes(".gitattributes"),
@@ -2553,13 +2620,13 @@ try {
     assert.equal(packResults.length, 1);
     assert.deepEqual(
       packResults[0].files.map((file) => file.path).sort(),
-      expectedPolicy100PackageFiles,
+      expectedPackageFiles100rc1,
       "actual npm pack result files must match the policy 1.0.0 allowlist",
     );
     const tarballPath = `${packageOutput}/${packResults[0].filename}`;
     assert.deepEqual(
       packedArchivePaths(tarballPath),
-      expectedPolicy100PackageFiles,
+      expectedPackageFiles100rc1,
       "actual archive members must match the policy 1.0.0 allowlist",
     );
 
